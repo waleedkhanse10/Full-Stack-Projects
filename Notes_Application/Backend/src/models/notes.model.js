@@ -9,11 +9,13 @@ const notesSchema = new Schema({
     title: {
         type: String,
         required: true, 
-        max: 100
+        maxlength: [100, "Title should not be more than 100 characters"],
+        trim: true
     },
     content: {
         type: String,
         required: true,
+        trim: true
     },
     isPinned: {
         type: Boolean,

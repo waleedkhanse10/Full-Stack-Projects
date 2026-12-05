@@ -17,7 +17,7 @@ const verifyJwt = asyncHandler(async (req, res, next) => {
             throw new ApiError(401, 'Unauthorized access')
         }
 
-        const user = await User.findById(decodeToken?.id).select('-password')
+        const user = await User.findById(decodedToken?.id).select('-password')
 
         if (!user) {
             throw new ApiError(401, "Invalid access token")

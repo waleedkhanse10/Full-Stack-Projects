@@ -18,7 +18,7 @@ const generateAccessAndRefreshToken = async (userId) => {
     const refreshToken = user.generateRefreshToken();
 
     user.refreshToken = refreshToken;
-    user.save({ validateBeforeSave: false })
+    await user.save({ validateBeforeSave: false })
 
     return { accessToken, refreshToken }
 }
@@ -30,7 +30,7 @@ const registerUser = asyncHandler(async (req, res) => {
         throw new ApiError(400, "name, email and password are required")
     }
 
-    const existingUser = await User.find({
+    const existingUser = await User.findOne({
         $or: [
             { name },
             { email }
@@ -47,7 +47,7 @@ const registerUser = asyncHandler(async (req, res) => {
         password
     })
 
-    const createdUser = await User.findById(user._id).select("-password refreshToken")
+    const createdUser = await User.findById(user._id).select("-password -refreshToken")
 
     return res.status(201).json({
         message: "User created Successfully",
@@ -68,13 +68,13 @@ const loginUser = asyncHandler(async (req, res) => {
 
     const query = email ? { email } : { name };
 
-    const user = User.find(query)
+    const user = await User.findOne(query)
 
     if (!user) {
         throw new ApiError(401, `invalid email or password`);
     }
 
-    const isPasswordValid = await user.isPasswordValid();
+    const isPasswordValid = await user.isPasswordValid(password);
 
     if (!isPasswordValid) {
         throw new ApiError(401, 'invalid email or password');
@@ -94,7 +94,7 @@ const loginUser = asyncHandler(async (req, res) => {
 })
 
 const logoutUser = asyncHandler(async (req, res) => {
-    await user.findByIdAndUpdate(
+    await User.findByIdAndUpdate(
         req.user._id,
         {
             $unset: {

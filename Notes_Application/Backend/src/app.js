@@ -2,6 +2,7 @@ import express, { urlencoded } from "express";
 import cookieParser from 'cookie-parser'
 import userRouter from "./routes/user.routes.js"
 import notesRouter from "./routes/notes.routes.js"
+import { errorHandler } from "./middlewares/error.middleware.js";
 
 const app = express();
 
@@ -16,5 +17,7 @@ app.use(cookieParser())
 
 app.use('/api/v1/auth', userRouter)
 app.use("/api/v1", notesRouter)
+
+app.use(errorHandler)
 
 export { app };
