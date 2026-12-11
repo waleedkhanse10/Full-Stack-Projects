@@ -1,15 +1,14 @@
-import React from 'react'
 import { Pin } from 'lucide-react'
 import NoteCard from '../components/NoteCard'
 
-const HomePage = () => {
+const HomePage = ({ pinnedNotesLength, notesLength }) => {
     return (
         <div className='max-w-300 mx-auto px-4 py-7 '>
             <section>
                 <div className='inline-flex items-center justify-center gap-2 mb-5'>
                     <Pin size={18} />
                     <h2 className='text-xl font-bold'>Pinned</h2>
-                    <p className='bg-[#EEF2FF] p-1 text-sm rounded-lg text-blue-900'>1</p>
+                    <p className='bg-[#EEF2FF] p-1 text-sm rounded-lg text-blue-900'>{pinnedNotesLength}</p>
                 </div>
 
                 <div className='grid grid-cols-3 gap-3'>
@@ -43,7 +42,7 @@ const HomePage = () => {
             <section>
                 <div className='inline-flex items-center justify-center gap-2 my-5'>
                     <h2 className='text-xl font-bold'>All Notes</h2>
-                    <p className='bg-[#EEF2FF] p-1 text-sm rounded-lg text-blue-900'>1</p>
+                    <p className='bg-[#EEF2FF] p-1 text-sm rounded-lg text-blue-900'>{notesLength}</p>
                 </div>
 
                 <div className='grid grid-cols-3 gap-3'>
