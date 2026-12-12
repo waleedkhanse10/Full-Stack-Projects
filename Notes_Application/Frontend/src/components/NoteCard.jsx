@@ -1,6 +1,8 @@
-import { DeleteIcon, PencilIcon, Pin, RecycleIcon, Trash } from "lucide-react"
+import { DeleteIcon, PencilIcon, Pin, Trash } from "lucide-react"
 
-const NoteCard = ({title, content, date, isPinned}) => {
+const NoteCard = ({ title, content, date, isPinned }) => {
+    const createdAt = new Date(date)
+
     return (
         <article className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm flex gap-3 flex-col ">
 
@@ -8,7 +10,7 @@ const NoteCard = ({title, content, date, isPinned}) => {
                 <div className="flex justify-between items-center">
                     <h2 className="text-xl font-bold">{title}</h2>
                     <span className="bg-[#e2e7f9d6] w-8 h-8 inline-flex items-center justify-center rounded-md cursor-pointer hover:bg-[#e2e7f9]">
-                        <Pin size={17} color={isPinned ? "blue" : "#94A3B8"}/>
+                        <Pin size={17} color={isPinned ? "blue" : "#94A3B8"} />
                     </span>
                 </div>
 
@@ -16,7 +18,7 @@ const NoteCard = ({title, content, date, isPinned}) => {
             </div>
 
             <footer className="flex justify-between items-center">
-                <p className="text-sm text-gray-700">{date}</p>
+                <p className="text-sm text-gray-700">{createdAt.toLocaleDateString()}</p>
 
                 <div className="flex gap-2">
                     <span className="hover:bg-[#F1F5F9] cursor-pointer w-8 h-8 inline-flex items-center justify-center rounded-lg">

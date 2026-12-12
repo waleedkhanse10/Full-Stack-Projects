@@ -31,7 +31,10 @@ const AuthPage = () => {
             const res = isLogin ? await loginUser(formData) : await registerUser(formData)
             setSuccessMessage(res.data?.message)
 
-            naviagate("/")
+            if (isLogin) {
+                naviagate("/")
+            }
+            
             console.log(res.data)
 
         } catch (error) {
