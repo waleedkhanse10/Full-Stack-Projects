@@ -1,6 +1,6 @@
 import { DeleteIcon, PencilIcon, Pin, Trash } from "lucide-react"
 
-const NoteCard = ({ title, content, date, isPinned }) => {
+const NoteCard = ({ title, content, date, isPinned, onPin }) => {
     const createdAt = new Date(date)
 
     return (
@@ -10,7 +10,11 @@ const NoteCard = ({ title, content, date, isPinned }) => {
                 <div className="flex justify-between items-center">
                     <h2 className="text-xl font-bold">{title}</h2>
                     <span className="bg-[#e2e7f9d6] w-8 h-8 inline-flex items-center justify-center rounded-md cursor-pointer hover:bg-[#e2e7f9]">
-                        <Pin size={17} color={isPinned ? "blue" : "#94A3B8"} />
+                        <Pin
+                            onClick={onPin}
+                            size={17}
+                            color={isPinned ? "blue" : "#94A3B8"}
+                        />
                     </span>
                 </div>
 

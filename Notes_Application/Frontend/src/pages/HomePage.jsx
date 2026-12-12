@@ -2,6 +2,7 @@ import { Pin } from 'lucide-react'
 import NoteCard from '../components/NoteCard'
 import { useEffect, useState } from 'react'
 import { getNotes } from '../api/notes.api'
+import { pinNote } from '../api/notes.api'
 
 const HomePage = () => {
     const [notes, setNotes] = useState([])
@@ -27,8 +28,18 @@ const HomePage = () => {
         fetchNotes()
     }, [])
 
-    const togglePin = () => {
+    const handleTogglePin = async (id) => {
+        try {
+            const res = await pinNote(id)
 
+            setNotes(notes.map((note) => (
+                note._id === id ? { ...note, isPinned: !note.isPinned } : note
+            )))
+
+            console.log(res.data)
+        } catch (error) {
+            console.log(error.response?.data?.message)
+        }
     }
 
     if (isLoading) {
@@ -43,10 +54,7 @@ const HomePage = () => {
         <div className='max-w-300 mx-auto px-4 py-7 '>
             <section>
                 <div className='inline-flex items-center justify-center gap-2 mb-5'>
-                    <Pin
-                        onClick={togglePin}
-                        size={18}
-                    />
+                    <Pin size={18} />
                     <h2 className='text-xl font-bold'>Pinned</h2>
                     <p className='bg-[#EEF2FF] p-1 text-sm rounded-lg text-blue-900'>{pinnedNotes.length}</p>
                 </div>
@@ -55,6 +63,7 @@ const HomePage = () => {
                     {
                         pinnedNotes.map((note) => (
                             <NoteCard
+                                onPin={() => handleTogglePin(note._id)}
                                 key={note._id}
                                 title={note.title}
                                 isPinned={note.isPinned}
@@ -75,6 +84,7 @@ const HomePage = () => {
                 <div className='grid grid-cols-3 gap-3'>
                     {allNotes.map((note) => (
                         <NoteCard
+                            onPin={() => handleTogglePin(note._id)}
                             key={note._id}
                             title={note.title}
                             content={note.content}
