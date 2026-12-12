@@ -1,11 +1,43 @@
 import { User, ChevronDown, Search, LogOutIcon, Plus, NotebookPen } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { getProfile } from '../api/notes.api'
+import { logOutUser } from '../api/auth.api'
+import { useLocation, useNavigate } from 'react-router'
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false)
+    const [profile, setProfile] = useState(null)
+    const location = useLocation()
+
+    const navigate = useNavigate()
 
     const reverseisOpen = () => {
         setIsOpen(!isOpen)
+    }
+
+    useEffect(() => {
+        const fetchProfile = async () => {
+            try {
+                const res = await getProfile();
+                setProfile(res.data.data)
+
+            } catch (error) {
+                setProfile(null)
+                console.log(error.response?.data?.message)
+            }
+        }
+
+        fetchProfile()
+    }, [location.pathname])
+
+    const loggedOut = async () => {
+        try {
+            const res = await logOutUser()
+            navigate("/login")
+
+        } catch (error) {
+            console.log(error.response?.data?.message)
+        }
     }
 
     return (
@@ -39,20 +71,30 @@ const Navbar = () => {
                             onClick={reverseisOpen}
                             className="inline-flex items-center gap-2 pl-1 pr-2 py-1 rounded-full border border-gray-200 bg-white hover:bg-slate-100 cursor-pointer"
                         >
-                            <span className='rounded-full bg-gray-100 h-8 w-8 flex items-center justify-center'>wk</span>
+                            <span className='rounded-full bg-gray-100 h-8 w-8 flex items-center justify-center'>{
+                                profile?.name
+                                    .split(" ")
+                                    .map((word) => word[0])
+                                    .join("")
+                                    .toUpperCase()
+                            }</span>
                             <span className="flex items-center gap-1">
-                                <span>waleed khan</span>
+                                <span>{profile?.name}</span>
                             </span>
                             <ChevronDown size={16} />
                         </button>
 
                         {isOpen && (
-                            <div className='absolute right-0 top-full mt-2 w-48 bg-white rounded-lg border border-gray-200 shadow-lg py-1 z-30'>
+                            <div className='absolute right-0 top-full mt-2 w-auto bg-white rounded-lg border border-gray-200 shadow-lg py-1 z-30'>
                                 <div className='px-4 py-2 border-b border-gray-200 text-sm'>
-                                    <p>Waleed</p>
-                                    <p className='text-gray-500'>waleed@email.com</p>
+                                    <p>{profile?.name}</p>
+                                    <p className='text-gray-500'>{profile?.email}</p>
                                 </div>
-                                <button type='button' className='w-full flex items-center gap-2 px-4 py-2 text-left text-sm hover:bg-gray-100 cursor-pointer text-gray-700'>
+                                <button
+                                    onClick={() => loggedOut()}
+                                    type='button'
+                                    className='w-full flex items-center gap-2 px-4 py-2 text-left text-sm hover:bg-gray-100 cursor-pointer text-gray-700'
+                                >
                                     <LogOutIcon size={16} />
                                     <span>Logout</span>
                                 </button>
