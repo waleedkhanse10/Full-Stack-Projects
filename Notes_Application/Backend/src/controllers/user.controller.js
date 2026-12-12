@@ -88,7 +88,7 @@ const loginUser = asyncHandler(async (req, res) => {
         .cookie('accessToken', accessToken, cookieOptions)
         .cookie('refreshToken', refreshToken, cookieOptions)
         .json({
-            message: "User loggenIn Successfully",
+            message: "User logged In Successfully",
             data: loggedInUser
         })
 })
